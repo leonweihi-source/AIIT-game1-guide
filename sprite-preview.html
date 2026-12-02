@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>重生世界 2D｜圖示清單</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px 14px 40px;
+        background: #070b14;
+        color: #e2e8f0;
+        font-family: "Noto Sans TC", system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        font-size: 12px;
+        color: #64748b;
+        margin: 0 0 18px;
+        line-height: 1.6;
+      }
+      h2 {
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        color: #7dd3fc;
+        margin: 22px 0 10px;
+        text-transform: uppercase;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 10px;
+      }
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 14px;
+        padding: 10px 8px 8px;
+        text-align: center;
+      }
+      .card img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        image-rendering: auto;
+        background: radial-gradient(circle at 50% 45%, rgba(125, 211, 252, 0.12), transparent 70%);
+        border-radius: 10px;
+      }
+      .card b {
+        display: block;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .card code {
+        display: block;
+        font-size: 9px;
+        color: #64748b;
+        margin-top: 2px;
+        word-break: break-all;
+      }
+      .card span {
+        display: block;
+        font-size: 10px;
+        color: #94a3b8;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .note {
+        margin-top: 26px;
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.8;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>重生世界 2D｜怪物與裝備圖示清單</h1>
+    <p class="sub">
+      v0.3 目前實際載入的 SVG。檔名下方是 <code>spriteResolver</code> 的對應關鍵字；名稱沒命中時會退回通用圖。
+    </p>
+
+    <h2>怪物（9 張專屬＋2 張通用）</h2>
+    <div class="grid" id="mobs"></div>
+
+    <h2>武器</h2>
+    <div class="grid" id="weapons"></div>
+
+    <h2>防具與飾品</h2>
+    <div class="grid" id="armors"></div>
+
+    <h2>消耗與素材</h2>
+    <div class="grid" id="items"></div>
+
+    <p class="note">
+      通用圖：<code>monster.svg</code>（未命中的怪物／史萊姆）、<code>boss.svg</code>（未命中的 BOSS）。<br />
+      目前沒有專屬圖的常見名稱，會落到通用圖；若你要補，請指定名稱，我再產 SVG。
+    </p>
+
+    <script>
+      const base = './assets/sprites/'
+      const groups = {
+        mobs: [
+          ['mobs', 'wolf.svg', '狼系', '狼／犬'],
+          ['mobs', 'goblin.svg', '哥布林', '哥布林／地精'],
+          ['mobs', 'skeleton.svg', '骷髏', '骷髏／僵屍'],
+          ['mobs', 'spider.svg', '蜘蛛', '蜘蛛／蟲／蠍'],
+          ['mobs', 'bat.svg', '蝙蝠', '蝙蝠／鴉'],
+          ['mobs', 'bandit.svg', '盜匪', '盜賊／土匪／刺客'],
+          ['mobs', 'bear.svg', '熊', '熊／野豬'],
+          ['mobs', 'golem.svg', '魔像', '魔像／石像／傀儡'],
+          ['mobs', 'boss_lich.svg', '巫妖 BOSS', '巫妖／亡靈王'],
+          ['mobs', 'boss_dragon.svg', '巨龍 BOSS', '龍／魔王／首領'],
+          ['mobs', 'slime.svg', '史萊姆', '史萊姆／軟泥'],
+          ['mobs', 'zombie.svg', '殭屍', '僵屍／喪屍／食屍鬼'],
+          ['mobs', 'boss.svg', '通用 BOSS', '預備用'],
+          ['mobs', 'monster.svg', '通用怪物', '其他'],
+        ],
+        weapons: [
+          ['icons', 'sword.svg', '劍', '劍／刀／刃／槍／矛'],
+          ['icons', 'axe.svg', '斧', '斧'],
+          ['icons', 'bow.svg', '弓', '弓／弩／箭'],
+          ['icons', 'staff.svg', '法杖', '杖／魔杖／法杖'],
+          ['icons', 'dagger.svg', '匕首', '匕首／短刀／小刀'],
+          ['icons', 'skill_hammer.svg', '鎚', '槌／鎚／錘／hammer'],
+        ],
+        armors: [
+          ['icons', 'armor.svg', '護甲', '甲／鎧／衣／袍'],
+          ['icons', 'shield.svg', '盾', '盾'],
+          ['icons', 'helm.svg', '頭盔', '盔／帽／冠'],
+          ['icons', 'boots.svg', '靴', '靴／鞋／護腿'],
+          ['icons', 'ring.svg', '戒指', '戒／手環'],
+          ['icons', 'amulet.svg', '項鍊', '項鍊／護符／墜'],
+          ['icons', 'gloves.svg', '護手', '護手／手套'],
+        ],
+        items: [
+          ['icons', 'potion.svg', '藥水', '藥／劑／露／靈藥'],
+          ['icons', 'food.svg', '食物', '肉／麵包／魚／湯／果／餅／乾糧'],
+          ['icons', 'ore.svg', '礦石', '礦／鐵／銅／金／石'],
+          ['icons', 'gem.svg', '寶石', '寶石／強化石／精煉'],
+          ['icons', 'coin.svg', '錢幣', '幣／coin'],
+          ['icons', 'herb.svg', '草藥木材', '草／花／葉／木／皮／骨／毛'],
+          ['icons', 'quest.svg', '任務道具', '鑰匙／徽章／藏寶圖／信'],
+          ['icons', 'scroll.svg', '卷軸', '卷軸／技能書／強化卷'],
+          ['icons', 'bag.svg', '通用背包', '未命中時的預設'],
+        ],
+      }
+      for (const [id, list] of Object.entries(groups)) {
+        const el = document.getElementById(id)
+        el.innerHTML = list
+          .map(
+            ([folder, file, label, keys]) => `
+          <div class="card">
+            <img src="${base}${folder}/${file}" alt="${label}" loading="lazy" />
+            <b>${label}</b>
+            <code>${file}</code>
+            <span>${keys}</span>
+          </div>`,
+          )
+          .join('')
+      }
+    </script>
+  </body>
+</html>
